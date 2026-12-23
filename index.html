@@ -1,0 +1,516 @@
+<!doctype html>
+<!--
+  VECTOR GROUP MARKETING — jedna samostalna HTML datoteka.
+  Ne trebaju dodatne datoteke, fontovi ni slike — sve je u ovoj datoteci.
+
+  OBJAVA NA VERCELU I DOMENA ZA OKO 6 €:
+  1. Ovu datoteku spremite pod nazivom index.html.
+  2. Stavite je u GitHub repozitorij, zatim na vercel.com odaberite
+     Add New > Project i uvezite taj repozitorij.
+  3. Domenu .com.hr kupite kod POSLuH-a (oko 5,97 € godišnje s PDV-om).
+  4. U Vercelu otvorite Project > Settings > Domains, dodajte kupljenu
+     domenu i u POSLuH DNS upišite A/CNAME zapise koje Vercel prikaže.
+
+  PARTNERI AGENCIJE: zasad je postavljen samo jedan oblik (jedna kartica).
+  Kad krene suradnja s ostalim partnerima, dodaju se nove kartice istog oblika.
+  Kad stigne logo, zamijenite div.logo-slot ovim:
+    <div class="logo-slot has-logo"><img src="logo-partnera.png" alt="Naziv partnera"></div>
+  i upišite naziv partnera te 2–3 kratke natuknice u karticu.
+-->
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Vector Group je grupacija marketing agencija. Podižemo vaš obrt na mjesto broj jedan." />
+    <meta property="og:title" content="Vector Group Marketing" />
+    <meta property="og:description" content="Marketing koji vam dovodi više klijenata. Društvene mreže, web stranice, Google Ads i analitika." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='35 13 264 242'%3E%3Crect x='35' y='13' width='264' height='242' fill='%230f2a47'/%3E%3Cpath d='M60 62L143 224' fill='none' stroke='%23ffffff' stroke-width='36' stroke-linecap='round'/%3E%3Cpath d='M150 227L272 40' fill='none' stroke='%2313b8a7' stroke-width='36' stroke-linecap='round'/%3E%3Cpath d='M215 40H272V92' fill='none' stroke='%2313b8a7' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>Vector Group Marketing</title>
+    <style>
+      :root {
+        --ink: #05090c;
+        --ink-2: #0a1218;
+        --ink-3: #101c24;
+        --sky: #5ec8f5;
+        --sky-deep: #1b8fc4;
+        --paper: #ffffff;
+        --mist: #eaf5fb;
+        --text-dark: #0d161d;
+        --muted-dark: #4d5f6b;
+        --muted-light: #b9c9d4;
+        --line-light: #d7e6ef;
+        --line-dark: #22333f;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: var(--text-dark);
+        background: var(--ink);
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      a { color: var(--sky); }
+      h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+      p { margin: 0; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(5, 9, 12, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .header-in {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; min-height: 60px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px;
+      }
+      .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .brand {
+        display: inline-flex; align-items: center; min-height: 48px;
+      }
+      .brand-logo { width: 46px; height: 42px; display: block; }
+      nav { display: flex; gap: 4px 22px; flex-wrap: wrap; }
+      nav a {
+        color: #e6f0f6; text-decoration: none; font-size: 15px;
+        display: inline-flex; align-items: center; min-height: 40px; padding: 0 2px;
+      }
+      nav a:hover, nav a:focus-visible { color: var(--sky); }
+
+      /* Jezik: padajući izbornik, lista odozgo prema dolje */
+      .lang-menu { position: relative; }
+      .lang-toggle {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 44px; padding: 8px 14px;
+        background: var(--ink-3); color: #e6f0f6;
+        border: 1px solid #33505f; border-radius: 999px;
+        font: inherit; font-size: 15px; font-weight: 650; cursor: pointer;
+      }
+      .lang-toggle:hover, .lang-toggle:focus-visible { border-color: var(--sky); color: var(--sky); }
+      .lang-toggle .flag { font-size: 20px; line-height: 1; }
+      .lang-toggle .chev { font-size: 12px; color: var(--muted-light); transition: transform 0.15s ease; }
+      .lang-menu.open .lang-toggle .chev { transform: rotate(180deg); }
+      .lang-list {
+        position: absolute; top: calc(100% + 8px); right: 0; z-index: 30;
+        display: none; flex-direction: column;
+        min-width: 216px; padding: 6px;
+        background: var(--ink-3); border: 1px solid #33505f; border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      }
+      .lang-menu.open .lang-list { display: flex; }
+      .lang-list button {
+        display: flex; align-items: center; gap: 11px; width: 100%;
+        min-height: 44px; padding: 8px 12px; text-align: left;
+        background: transparent; color: #e6f0f6; border: 0; border-radius: 9px;
+        font: inherit; font-size: 15px; cursor: pointer;
+      }
+      .lang-list button .flag { font-size: 20px; line-height: 1; }
+      .lang-list button:hover, .lang-list button:focus-visible { background: rgba(94, 200, 245, 0.12); color: var(--sky); }
+      .lang-list button.active { background: rgba(94, 200, 245, 0.16); color: var(--sky); font-weight: 700; }
+
+      /* Izbornik ispod gumba „Zatraži besplatni savjet“: gumbi istog oblika i veličine, jedan ispod drugoga */
+      .hero-nav {
+        display: flex; flex-direction: column; gap: 14px;
+        margin-top: 14px; width: min(100%, 420px);
+      }
+      .hero-nav a {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 100%; min-height: 50px; padding: 12px 26px;
+        border-radius: 999px; border: 1px solid rgba(94, 200, 245, 0.55);
+        background: transparent; color: #fff;
+        text-decoration: none; font-size: 16px; font-weight: 700; text-align: center;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .hero-nav a:hover, .hero-nav a:focus-visible {
+        background: rgba(94, 200, 245, 0.12); border-color: var(--sky); color: var(--sky);
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { background: var(--ink); color: #fff; padding: 60px 0 72px; }
+      .hero-logo {
+        width: clamp(132px, 18vw, 176px); height: auto;
+        display: block; margin-bottom: 30px;
+      }
+      .hero h1 { font-size: clamp(38px, 6.2vw, 64px); font-weight: 800; max-width: 15ch; }
+      .hero .lead {
+        margin-top: 22px; font-size: clamp(17px, 2.2vw, 20px);
+        color: var(--muted-light); max-width: 56ch;
+      }
+      .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; width: min(100%, 420px); }
+      .cta-row .btn { width: 100%; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 50px; padding: 12px 26px; border-radius: 999px;
+        font-weight: 700; font-size: 16px; text-decoration: none;
+        border: 1px solid transparent; cursor: pointer; font-family: inherit;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .btn-primary { background: var(--sky); color: #04222f; }
+      .btn-primary:hover, .btn-primary:focus-visible { background: #86d8f8; }
+      .stats { display: flex; gap: 28px 56px; flex-wrap: wrap; margin-top: 56px; }
+      .stat b { display: block; color: var(--sky); font-size: 30px; font-weight: 800; line-height: 1.1; }
+      .stat span { color: var(--muted-light); font-size: 14.5px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 76px 0; scroll-margin-top: 70px; }
+      .section-head h2 { font-size: clamp(30px, 4.4vw, 42px); font-weight: 800; }
+      .section-head p { margin-top: 12px; font-size: 17px; max-width: 58ch; }
+
+      /* ---------- Services ---------- */
+      .services { background: var(--mist); }
+      .services .section-head p { color: var(--muted-dark); }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+      .card {
+        background: var(--paper); border: 1px solid var(--line-light);
+        border-radius: var(--radius); padding: 28px 26px;
+      }
+      .card.featured { border-color: var(--sky); box-shadow: 0 0 0 1px var(--sky); }
+      .services .grid { grid-template-columns: repeat(6, 1fr); }
+      .services .card { grid-column: span 2; }
+      .services .card:nth-child(4),
+      .services .card:nth-child(5) { grid-column: span 3; }
+      .icon-box {
+        width: 46px; height: 46px; border-radius: 12px; background: var(--ink);
+        display: grid; place-items: center; margin-bottom: 18px;
+      }
+      .icon-box svg { display: block; }
+      .card h3 { font-size: 20px; font-weight: 750; margin-bottom: 9px; }
+      .card p { color: var(--muted-dark); font-size: 15.5px; }
+
+      /* ---------- Partners ---------- */
+      .partners { background: var(--ink-2); color: #fff; }
+      .partners .section-head p { color: var(--muted-light); }
+      .partners .grid {
+        grid-template-columns: minmax(0, 440px);
+        justify-content: center;
+      }
+      .partner-card {
+        background: var(--ink-3); border: 1px solid var(--line-dark);
+        border-radius: var(--radius); padding: 26px;
+        display: flex; flex-direction: column;
+      }
+      .logo-slot {
+        min-height: 104px; border: 1.5px dashed #33505f; border-radius: 14px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 8px; color: #7d97a8; font-size: 13.5px; font-weight: 600;
+        letter-spacing: 0.04em; text-align: center; padding: 16px;
+        background: rgba(94, 200, 245, 0.04);
+      }
+      .logo-slot.has-logo { border-style: solid; border-color: var(--line-dark); background: #fff; }
+      .logo-slot img { max-width: 100%; max-height: 84px; object-fit: contain; display: block; }
+      .partner-card h3 { font-size: 20px; font-weight: 750; margin: 20px 0 10px; }
+      .partner-card ul { margin: 0; padding: 0; list-style: none; }
+      .partner-card li {
+        color: var(--muted-light); font-size: 15.5px;
+        padding: 5px 0 5px 22px; position: relative;
+      }
+      .partner-card li::before {
+        content: ""; position: absolute; left: 2px; top: 14px;
+        width: 7px; height: 7px; border-radius: 50%; background: var(--sky);
+      }
+
+      /* ---------- Contact ---------- */
+      .contact { background: var(--ink); color: #fff; }
+      .contact .section-head p { color: var(--muted-light); }
+      .contact-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; margin-top: 44px;
+      }
+      .contact-list { list-style: none; margin: 0; padding: 0; font-size: 16.5px; }
+      .contact-list li { padding: 7px 0; color: #e6f0f6; }
+      .contact-list a {
+        color: var(--sky); text-decoration: none; font-weight: 650;
+        display: inline-flex; align-items: center; min-height: 36px;
+      }
+      .contact-list a:hover, .contact-list a:focus-visible { text-decoration: underline; }
+      form { display: grid; gap: 14px; align-content: start; }
+      form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      form input, form textarea {
+        width: 100%; font: inherit; font-size: 16px; color: #fff;
+        background: var(--ink-3); border: 1px solid var(--line-dark);
+        border-radius: 12px; padding: 14px 16px; min-height: 52px;
+      }
+      form textarea { min-height: 118px; resize: vertical; }
+      form input::placeholder, form textarea::placeholder { color: #7d97a8; }
+      form input:focus, form textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; border-color: transparent; }
+      form .btn { justify-self: start; }
+      .form-note { color: #7d97a8; font-size: 13.5px; }
+
+      footer {
+        background: #030608; color: #8fa6b5; text-align: center;
+        font-size: 14px; padding: 26px 24px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 880px) {
+        .grid { grid-template-columns: repeat(2, 1fr); }
+        .services .grid { grid-template-columns: repeat(2, 1fr); }
+        .services .card,
+        .services .card:nth-child(4) { grid-column: span 1; }
+        .services .card:nth-child(5) { grid-column: span 2; }
+        .contact-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .wrap { padding: 0 18px; }
+        section { padding: 56px 0; }
+        .hero { padding: 44px 0 52px; }
+        .hero-logo { width: 118px; margin-bottom: 24px; }
+        .grid { grid-template-columns: 1fr; }
+        .services .grid { grid-template-columns: 1fr; }
+        .services .card:nth-child(5) { grid-column: span 1; }
+        nav { gap: 2px 16px; }
+        nav a { font-size: 14.5px; }
+        .brand-logo { width: 42px; height: 39px; }
+        .lang-toggle { font-size: 14.5px; padding: 8px 12px; }
+        .stats { gap: 22px 36px; margin-top: 44px; }
+        .cta-row .btn { flex: 1 1 auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Logo: bijelo-tirkizni V znak sa strelicom, bez teksta. Inline SVG, pa HTML radi samostalno. -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="vector-logo-mark" viewBox="35 13 264 242">
+          <path d="M60 62L143 224" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round"/>
+          <path d="M150 227L272 40" fill="none" stroke="#13b8a7" stroke-width="36" stroke-linecap="round"/>
+          <path d="M215 40H272V92" fill="none" stroke="#13b8a7" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap header-in">
+        <a class="brand" href="#" aria-label="Vector Group Marketing — početak">
+          <svg class="brand-logo" aria-hidden="true" focusable="false"><use href="#vector-logo-mark" width="100%" height="100%"></use></svg>
+        </a>
+        <div class="lang-menu" id="lang-menu">
+          <button type="button" class="lang-toggle" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Jezik / Language">
+            <span class="flag" id="lang-current-flag">🇭🇷</span>
+            <span id="lang-current-name">Hrvatski</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-list" role="listbox" aria-label="Jezik / Language">
+            <button type="button" role="option" data-lang="hr" data-flag="🇭🇷" data-name="Hrvatski" aria-selected="true" class="active"><span class="flag">🇭🇷</span> Hrvatski</button>
+            <button type="button" role="option" data-lang="bs" data-flag="🇧🇦" data-name="Bosanski" aria-selected="false"><span class="flag">🇧🇦</span> Bosanski</button>
+            <button type="button" role="option" data-lang="sr" data-flag="🇷🇸" data-name="Srpski" aria-selected="false"><span class="flag">🇷🇸</span> Srpski</button>
+            <button type="button" role="option" data-lang="cnr" data-flag="🇲🇪" data-name="Crnogorski" aria-selected="false"><span class="flag">🇲🇪</span> Crnogorski</button>
+            <button type="button" role="option" data-lang="sl" data-flag="🇸🇮" data-name="Slovenski" aria-selected="false"><span class="flag">🇸🇮</span> Slovenski</button>
+            <button type="button" role="option" data-lang="mk" data-flag="🇲🇰" data-name="Makedonski" aria-selected="false"><span class="flag">🇲🇰</span> Makedonski</button>
+            <button type="button" role="option" data-lang="sq" data-flag="🇦🇱" data-name="Albanski" aria-selected="false"><span class="flag">🇦🇱</span> Albanski</button>
+            <button type="button" role="option" data-lang="en-GB" data-flag="🇬🇧" data-name="Engleski" aria-selected="false"><span class="flag">🇬🇧</span> Engleski</button>
+            <button type="button" role="option" data-lang="de" data-flag="🇩🇪" data-name="Njemački" aria-selected="false"><span class="flag">🇩🇪</span> Njemački</button>
+            <button type="button" role="option" data-lang="en-US" data-flag="🇺🇸" data-name="Američki engleski" aria-selected="false"><span class="flag">🇺🇸</span> Američki engleski</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap">
+          <svg class="hero-logo" viewBox="35 13 264 242" role="img" aria-label="Vector Group Marketing logo"><use href="#vector-logo-mark" x="35" y="13" width="264" height="242"></use></svg>
+          <h1 data-i18n="hero_h1">Marketing koji vam dovodi više klijenata.</h1>
+          <p class="lead" data-i18n="hero_lead">Vector Group je grupacija marketing agencija. Podižemo vaš obrt na mjesto broj jedan.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#kontakt" data-i18n="cta_quote">Zatraži besplatni savjet</a>
+          </div>
+          <nav class="hero-nav" aria-label="Glavna navigacija" data-i18n-aria="nav_aria">
+            <a href="#usluge" data-i18n="nav_services">Usluge</a>
+            <a href="#partneri" data-i18n="nav_partners">Partneri agencije</a>
+            <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
+          </nav>
+          <div class="stats">
+            <div class="stat"><b data-i18n="stat2b">Tjedni</b><span data-i18n="stat2s">izvještaj s brojkama</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Usluge -->
+      <section class="services" id="usluge">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-i18n="serv_h2">Što radimo za vas</h2>
+            <p data-i18n="serv_p">Društvene mreže su naš fokus. Sve ostalo gradimo oko njih da dobijete što više klijenata i kupaca.</p>
+          </div>
+          <div class="grid">
+            <article class="card featured">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#5ec8f5"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+              </div>
+              <h3 data-i18n="c1h">Društvene mreže</h3>
+              <p data-i18n="c1p">Instagram, Facebook, TikTok i LinkedIn vodimo kreativno i strateški. Uz AI kanale gradimo vašu vidljivost, popularnost i publiku koja postaje klijentela.</p>
+            </article>
+            <article class="card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5ec8f5" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6.2 6.8h.01M9 6.8h.01" stroke-linecap="round"/></svg>
+              </div>
+              <h3 data-i18n="c2h">Web Popular</h3>
+              <p data-i18n="c2p">Želite biti broj jedan, ali teško dolazite do klijenata? Izradu weba i društvenih profila prepustite nama — bez brige, uz izgled koji privlači i prodaje.</p>
+            </article>
+            <article class="card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5ec8f5" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#5ec8f5"/></svg>
+              </div>
+              <h3 data-i18n="c3h">Google Ads AI</h3>
+              <p data-i18n="c3p">Profesionalne kampanje za agencije unutar Vector grupacije i izvan nje. AI optimizacija kanala usmjerava budžet tamo gdje donosi najviše klijenata.</p>
+            </article>
+            <article class="card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5ec8f5" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M9.5 20V4M15 20v-8M20.5 20V7"/></svg>
+              </div>
+              <h3 data-i18n="c4h">Analitika</h3>
+              <p data-i18n="c4p">Svaki tjedan izvještavamo vas jasnim brojkama i sljedećim koracima. Budite i vi dio Vector grupacije već danas — u samo par klikova.</p>
+            </article>
+            <article class="card">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#5ec8f5"><path d="M12 2l1.9 6.4L20.5 10l-6.6 1.6L12 18l-1.9-6.4L3.5 10l6.6-1.6z"/><path d="M19 15.5l.8 2.7 2.7.8-2.7.8L19 22.5l-.8-2.7-2.7-.8 2.7-.8z"/></svg>
+              </div>
+              <h3 data-i18n="c5h">Info za klijente</h3>
+              <p data-i18n="c5p">Imate trgovinu, kafić, restoran, frizerski salon ili drugu djelatnost? Niste sigurni koju agenciju odabrati — prepustite to nama. Više prometa, više popularnosti i, uz samo par klikova, kupci su tu.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partneri agencije: zasad samo jedan oblik; ostali partneri dodaju se kad krene suradnja -->
+      <section class="partners" id="partneri">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-i18n="part_h2">Partneri agencije</h2>
+          </div>
+          <div class="grid">
+            <!-- PARTNER: jedini oblik zasad; zamijenite logo-slot slikom loga, upišite naziv i natuknice -->
+            <article class="partner-card">
+              <div class="logo-slot">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5ec8f5" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="logo_slot">Mjesto za logo partnera</span>
+              </div>
+              <h3 data-i18n="partner_name">Naziv partnera</h3>
+              <ul>
+                <li data-i18n="pb1">Kratka natuknica — što partner nudi</li>
+                <li data-i18n="pb2">Kratka natuknica — glavna usluga ili proizvod</li>
+                <li data-i18n="pb3">Kratka natuknica — za koga je namijenjeno</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontakt -->
+      <section class="contact" id="kontakt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-i18n="contact_h2">Javite nam se</h2>
+            <p data-i18n="contact_p">Opišite što trebate i odgovorit ćemo vam što prije.</p>
+          </div>
+          <div class="contact-grid">
+            <ul class="contact-list">
+              <li><span data-i18n="lbl_email">E-mail:</span> <a href="mailto:vectorgroup.infomark@gmail.com">vectorgroup.infomark@gmail.com</a></li>
+              <li><span data-i18n="lbl_phone">Telefon:</span> <a href="tel:+385957683135">095 768 3135</a></li>
+              <li>Instagram: <a href="https://www.instagram.com/vectorgroupmarketing" target="_blank" rel="noopener">@vectorgroupmarketing</a></li>
+              <li>TikTok: <a href="https://www.tiktok.com/@vectorgroup.marketing" target="_blank" rel="noopener">@vectorgroup.marketing</a></li>
+              <li data-i18n="lbl_location">Lokacija: Zagreb, Hrvatska</li>
+            </ul>
+            <form id="upit-form">
+              <label for="ime" data-i18n="ph_name">Vaše ime</label>
+              <input id="ime" name="ime" type="text" placeholder="Vaše ime" data-i18n-ph="ph_name" autocomplete="name" required />
+              <label for="email" data-i18n="ph_email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="E-mail" data-i18n-ph="ph_email" autocomplete="email" required />
+              <label for="poruka" data-i18n="ph_msg">Kako vam možemo pomoći?</label>
+              <textarea id="poruka" name="poruka" placeholder="Kako vam možemo pomoći?" data-i18n-ph="ph_msg" required></textarea>
+              <button class="btn btn-primary" type="submit" data-i18n="btn_send">Pošalji upit</button>
+              <p class="form-note" data-i18n="form_note">Gumb otvara vaš e-mail program s pripremljenom porukom.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span id="godina">2026</span> Vector Group Marketing. <span data-i18n="footer_rights">Sva prava pridržana.</span></footer>
+
+    <script>
+      /* Prijevodi: klik na jezik gore desno otvara listu odozgo prema dolje; odabir prevodi cijelu stranicu. */
+      var I18N = {
+        "hr": {"_lang":"hr","_title":"Vector Group Marketing","nav_aria":"Glavna navigacija","nav_services":"Usluge","nav_partners":"Partneri agencije","nav_contact":"Kontakt","hero_h1":"Marketing koji vam dovodi više klijenata.","hero_lead":"Vector Group je grupacija marketing agencija. Podižemo vaš obrt na mjesto broj jedan.","cta_quote":"Zatraži besplatni savjet","stat2b":"Tjedni","stat2s":"izvještaj s brojkama","serv_h2":"Što radimo za vas","serv_p":"Društvene mreže su naš fokus. Sve ostalo gradimo oko njih da dobijete što više klijenata i kupaca.","c1h":"Društvene mreže","c1p":"Instagram, Facebook, TikTok i LinkedIn vodimo kreativno i strateški. Uz AI kanale gradimo vašu vidljivost, popularnost i publiku koja postaje klijentela.","c2h":"Web Popular","c2p":"Želite biti broj jedan, ali teško dolazite do klijenata? Izradu weba i društvenih profila prepustite nama — bez brige, uz izgled koji privlači i prodaje.","c3h":"Google Ads AI","c3p":"Profesionalne kampanje za agencije unutar Vector grupacije i izvan nje. AI optimizacija kanala usmjerava budžet tamo gdje donosi najviše klijenata.","c4h":"Analitika","c4p":"Svaki tjedan izvještavamo vas jasnim brojkama i sljedećim koracima. Budite i vi dio Vector grupacije već danas — u samo par klikova.","c5h":"Info za klijente","c5p":"Imate trgovinu, kafić, restoran, frizerski salon ili drugu djelatnost? Niste sigurni koju agenciju odabrati — prepustite to nama. Više prometa, više popularnosti i, uz samo par klikova, kupci su tu.","part_h2":"Partneri agencije","logo_slot":"Mjesto za logo partnera","partner_name":"Naziv partnera","pb1":"Kratka natuknica — što partner nudi","pb2":"Kratka natuknica — glavna usluga ili proizvod","pb3":"Kratka natuknica — za koga je namijenjeno","contact_h2":"Javite nam se","contact_p":"Opišite što trebate i odgovorit ćemo vam što prije.","lbl_email":"E-mail:","lbl_phone":"Telefon:","lbl_location":"Lokacija: Zagreb, Hrvatska","ph_name":"Vaše ime","ph_email":"E-mail","ph_msg":"Kako vam možemo pomoći?","btn_send":"Pošalji upit","form_note":"Gumb otvara vaš e-mail program s pripremljenom porukom.","footer_rights":"Sva prava pridržana."},
+        "bs": {"_lang":"bs","_title":"Vector Group Marketing","nav_aria":"Glavna navigacija","nav_services":"Usluge","nav_partners":"Partneri agencije","nav_contact":"Kontakt","hero_h1":"Marketing koji vam dovodi više klijenata.","hero_lead":"Vector Group je grupacija marketing agencija. Podižemo vaš obrt na mjesto broj jedan.","cta_quote":"Zatražite besplatni savjet","stat2b":"Sedmični","stat2s":"izvještaj s brojkama","serv_h2":"Šta radimo za vas","serv_p":"Društvene mreže su naš fokus. Sve ostalo gradimo oko njih da dobijete što više klijenata i kupaca.","c1h":"Društvene mreže","c1p":"Instagram, Facebook, TikTok i LinkedIn vodimo kreativno i strateški. Uz AI kanale gradimo vašu vidljivost, popularnost i publiku koja postaje klijentela.","c2h":"Web Popular","c2p":"Želite biti broj jedan, ali teško dolazite do klijenata? Izradu weba i društvenih profila prepustite nama — bez brige, uz izgled koji privlači i prodaje.","c3h":"Google Ads AI","c3p":"Profesionalne kampanje za agencije unutar Vector grupacije i izvan nje. AI optimizacija kanala usmjerava budžet tamo gdje donosi najviše klijenata.","c4h":"Analitika","c4p":"Svake sedmice izvještavamo vas jasnim brojkama i sljedećim koracima. Budite i vi dio Vector grupacije već danas — u samo par klikova.","c5h":"Info za klijente","c5p":"Imate trgovinu, kafić, restoran, frizerski salon ili drugu djelatnost? Niste sigurni koju agenciju odabrati — prepustite to nama. Više prometa, više popularnosti i, uz samo par klikova, kupci su tu.","part_h2":"Partneri agencije","logo_slot":"Mjesto za logo partnera","partner_name":"Naziv partnera","pb1":"Kratka natuknica — šta partner nudi","pb2":"Kratka natuknica — glavna usluga ili proizvod","pb3":"Kratka natuknica — za koga je namijenjeno","contact_h2":"Javite nam se","contact_p":"Opišite šta trebate i odgovorit ćemo vam što prije.","lbl_email":"E-mail:","lbl_phone":"Telefon:","lbl_location":"Lokacija: Zagreb, Hrvatska","ph_name":"Vaše ime","ph_email":"E-mail","ph_msg":"Kako vam možemo pomoći?","btn_send":"Pošaljite upit","form_note":"Dugme otvara vaš e-mail program s pripremljenom porukom.","footer_rights":"Sva prava zadržana."},
+        "sr": {"_lang":"sr-Latn","_title":"Vector Group Marketing","nav_aria":"Glavna navigacija","nav_services":"Usluge","nav_partners":"Partneri agencije","nav_contact":"Kontakt","hero_h1":"Marketing koji vam dovodi više klijenata.","hero_lead":"Vector Group je grupacija marketinških agencija. Podižemo vaš obrt na mesto broj jedan.","cta_quote":"Zatražite besplatan savet","stat2b":"Nedeljni","stat2s":"izveštaj sa brojkama","serv_h2":"Šta radimo za vas","serv_p":"Društvene mreže su naš fokus. Sve ostalo gradimo oko njih da dobijete što više klijenata i kupaca.","c1h":"Društvene mreže","c1p":"Instagram, Facebook, TikTok i LinkedIn vodimo kreativno i strateški. Uz AI kanale gradimo vašu vidljivost, popularnost i publiku koja postaje klijentela.","c2h":"Web Popular","c2p":"Želite da budete broj jedan, ali teško dolazite do klijenata? Izradu veb sajta i društvenih profila prepustite nama — bez brige, uz izgled koji privlači i prodaje.","c3h":"Google Ads AI","c3p":"Profesionalne kampanje za agencije unutar Vector grupacije i van nje. AI optimizacija kanala usmerava budžet tamo gde donosi najviše klijenata.","c4h":"Analitika","c4p":"Svake nedelje izveštavamo vas jasnim brojkama i sledećim koracima. Budite i vi deo Vector grupacije već danas — u samo par klikova.","c5h":"Info za klijente","c5p":"Imate prodavnicu, kafić, restoran, frizerski salon ili drugu delatnost? Niste sigurni koju agenciju da odaberete — prepustite to nama. Više prometa, više popularnosti i, uz samo par klikova, kupci su tu.","part_h2":"Partneri agencije","logo_slot":"Mesto za logo partnera","partner_name":"Naziv partnera","pb1":"Kratka napomena — šta partner nudi","pb2":"Kratka napomena — glavna usluga ili proizvod","pb3":"Kratka napomena — kome je namenjeno","contact_h2":"Javite nam se","contact_p":"Opišite šta vam treba i odgovorićemo vam što pre.","lbl_email":"E-mail:","lbl_phone":"Telefon:","lbl_location":"Lokacija: Zagreb, Hrvatska","ph_name":"Vaše ime","ph_email":"E-mail","ph_msg":"Kako možemo da vam pomognemo?","btn_send":"Pošaljite upit","form_note":"Dugme otvara vaš e-mail program sa pripremljenom porukom.","footer_rights":"Sva prava zadržana."},
+        "cnr": {"_lang":"cnr","_title":"Vector Group Marketing","nav_aria":"Glavna navigacija","nav_services":"Usluge","nav_partners":"Partneri agencije","nav_contact":"Kontakt","hero_h1":"Marketing koji vam dovodi više klijenata.","hero_lead":"Vector Group je grupacija marketing agencija. Podižemo vaš obrt na mjesto broj jedan.","cta_quote":"Zatražite besplatni savjet","stat2b":"Sedmični","stat2s":"izvještaj s brojkama","serv_h2":"Što radimo za vas","serv_p":"Društvene mreže su naš fokus. Sve ostalo gradimo oko njih da dobijete što više klijenata i kupaca.","c1h":"Društvene mreže","c1p":"Instagram, Facebook, TikTok i LinkedIn vodimo kreativno i strateški. Uz AI kanale gradimo vašu vidljivost, popularnost i publiku koja postaje klijentela.","c2h":"Web Popular","c2p":"Želite biti broj jedan, ali teško dolazite do klijenata? Izradu weba i društvenih profila prepustite nama — bez brige, uz izgled koji privlači i prodaje.","c3h":"Google Ads AI","c3p":"Profesionalne kampanje za agencije unutar Vector grupacije i izvan nje. AI optimizacija kanala usmjerava budžet tamo gdje donosi najviše klijenata.","c4h":"Analitika","c4p":"Svake sedmice izvještavamo vas jasnim brojkama i sljedećim koracima. Budite i vi dio Vector grupacije već danas — u samo par klikova.","c5h":"Info za klijente","c5p":"Imate trgovinu, kafić, restoran, frizerski salon ili drugu djelatnost? Niste sigurni koju agenciju odabrati — prepustite to nama. Više prometa, više popularnosti i, uz samo par klikova, kupci su tu.","part_h2":"Partneri agencije","logo_slot":"Mjesto za logo partnera","partner_name":"Naziv partnera","pb1":"Kratka natuknica — što partner nudi","pb2":"Kratka natuknica — glavna usluga ili proizvod","pb3":"Kratka natuknica — za koga je namijenjeno","contact_h2":"Javite nam se","contact_p":"Opišite što trebate i odgovorit ćemo vam što prije.","lbl_email":"E-mail:","lbl_phone":"Telefon:","lbl_location":"Lokacija: Zagreb, Hrvatska","ph_name":"Vaše ime","ph_email":"E-mail","ph_msg":"Kako vam možemo pomoći?","btn_send":"Pošaljite upit","form_note":"Dugme otvara vaš e-mail program s pripremljenom porukom.","footer_rights":"Sva prava zadržana."},
+        "sl": {"_lang":"sl","_title":"Vector Group Marketing","nav_aria":"Glavna navigacija","nav_services":"Storitve","nav_partners":"Partnerji agencije","nav_contact":"Kontakt","hero_h1":"Trženje, ki vam prinese več strank.","hero_lead":"Vector Group je skupina marketinških agencij. Vašo obrt dvignemo na prvo mesto.","cta_quote":"Zaprosite za brezplačen nasvet","stat2b":"Tedensko","stat2s":"poročilo s številkami","serv_h2":"Kaj delamo za vas","serv_p":"Družbena omrežja so naš fokus. Vse drugo gradimo okoli njih, da dobite čim več strank in kupcev.","c1h":"Družbena omrežja","c1p":"Instagram, Facebook, TikTok in LinkedIn vodimo ustvarjalno in strateško. Z AI kanali gradimo vašo vidljivost, priljubljenost in občinstvo, ki postane vaša klientela.","c2h":"Web Popular","c2p":"Želite biti številka ena, a težko pridete do strank? Izdelavo spletne strani in družbenih profilov prepustite nam — brez skrbi, z videzom, ki privlači in prodaja.","c3h":"Google Ads AI","c3p":"Profesionalne kampanje za agencije znotraj skupine Vector in zunaj nje. AI optimizacija kanalov usmerja proračun tja, kjer prinese največ strank.","c4h":"Analitika","c4p":"Vsak teden vam poročamo z jasnimi številkami in naslednjimi koraki. Postanite del skupine Vector že danas — v le nekaj klikih.","c5h":"Info za stranke","c5p":"Imate trgovino, kavarno, restavracijo, frizerski salon ali drugo dejavnost? Niste prepričani, katero agencijo izbrati — prepustite to nam. Več prometa, več priljubljenosti in z le nekaj kliki so kupci tu.","part_h2":"Partnerji agencije","logo_slot":"Prostor za logotip partnerja","partner_name":"Ime partnerja","pb1":"Kratka opomba — kaj partner ponuja","pb2":"Kratka opomba — glavna storitev ali izdelek","pb3":"Kratka opomba — komu je namenjeno","contact_h2":"Pišite nam","contact_p":"Opišite, kaj potrebujete, in odgovorili vam bomo čim prej.","lbl_email":"E-pošta:","lbl_phone":"Telefon:","lbl_location":"Lokacija: Zagreb, Hrvaška","ph_name":"Vaše ime","ph_email":"E-pošta","ph_msg":"Kako vam lahko pomagamo?","btn_send":"Pošljite povpraševanje","form_note":"Gumb odpre vaš e-poštni program s pripravljenim sporočilom.","footer_rights":"Vse pravice pridržane."},
+        "mk": {"_lang":"mk","_title":"Vector Group Marketing","nav_aria":"Главна навигација","nav_services":"Услуги","nav_partners":"Партнери на агенцијата","nav_contact":"Контакт","hero_h1":"Маркетинг што ви носи повеќе клиенти.","hero_lead":"Vector Group е групација на маркетиншки агенции. Го подигаме вашиот занает на место број еден.","cta_quote":"Побарајте бесплатен совет","stat2b":"Неделен","stat2s":"извештај со бројки","serv_h2":"Што правиме за вас","serv_p":"Социјалните мрежи се нашиот фокус. Сè друго градиме околу нив за да добиете што повеќе клиенти и купувачи.","c1h":"Социјални мрежи","c1p":"Instagram, Facebook, TikTok и LinkedIn ги водиме креативно и стратешки. Со AI канали ја градиме вашата видливост, популарност и публика што станува клиентела.","c2h":"Web Popular","c2p":"Сакате да бидете број еден, но тешко доаѓате до клиенти? Изработката на веб-страницата и социјалните профили препуштете ни ја нам — без грижа, со изглед што привлекува и продава.","c3h":"Google Ads AI","c3p":"Професионални кампањи за агенции во рамките на Vector групацијата и надвор од неа. AI оптимизацијата на каналите го насочува буџетот таму каде што носи најмногу клиенти.","c4h":"Аналитика","c4p":"Секоја недела ве известуваме со јасни бројки и следни чекори. Станете и вие дел од Vector групацијата уште денес — во само неколку кликови.","c5h":"Инфо за клиенти","c5p":"Имате продавница, кафуле, ресторан, фризерски салон или друга дејност? Не сте сигурни која агенција да ја одберете — препуштете ни го тоа нам. Повеќе промет, повеќе популарност и, со само неколку кликови, купувачите се тука.","part_h2":"Партнери на агенцијата","logo_slot":"Место за лого на партнерот","partner_name":"Назив на партнерот","pb1":"Кратка забелешка — што нуди партнерот","pb2":"Кратка забелешка — главна услуга или производ","pb3":"Кратка забелешка — за кого е наменето","contact_h2":"Јавете ни се","contact_p":"Опишете што ви треба и ќе ви одговориме што побрзо.","lbl_email":"Е-пошта:","lbl_phone":"Телефон:","lbl_location":"Локација: Загреб, Хрватска","ph_name":"Вашето име","ph_email":"Е-пошта","ph_msg":"Како можеме да ви помогнеме?","btn_send":"Испратете барање","form_note":"Копчето го отвора вашиот е-пошта програм со подготвена порака.","footer_rights":"Сите права се задржани."},
+        "sq": {"_lang":"sq","_title":"Vector Group Marketing","nav_aria":"Navigimi kryesor","nav_services":"Shërbimet","nav_partners":"Partnerët e agjencisë","nav_contact":"Kontakti","hero_h1":"Marketingu që ju sjell më shumë klientë.","hero_lead":"Vector Group është një grup agjencish marketingu. E ngremë biznesin tuaj në vendin numër një.","cta_quote":"Kërkoni një këshillë falas","stat2b":"Javore","stat2s":"raport me shifra","serv_h2":"Çfarë bëjmë për ju","serv_p":"Rrjetet sociale janë fokusi ynë. Gjithçka tjetër e ndërtojmë rreth tyre që të fitoni sa më shumë klientë dhe blerës.","c1h":"Rrjetet sociale","c1p":"Instagram, Facebook, TikTok dhe LinkedIn i menaxhojmë në mënyrë kreative dhe strategjike. Me kanale AI ndërtojmë dukshmërinë, popullaritetin dhe audiencën tuaj që bëhet klientelë.","c2h":"Web Popular","c2p":"Doni të jeni numri një, por e keni të vështirë të arrini te klientët? Krijimin e faqes së internetit dhe profileve sociale na e lini neve — pa merak, me një pamje që tërheq dhe shet.","c3h":"Google Ads AI","c3p":"Fushata profesionale për agjencitë brenda grupit Vector dhe jashtë tij. Optimizimi AI i kanaleve e drejton buxhetin aty ku sjell më shumë klientë.","c4h":"Analitika","c4p":"Çdo javë ju raportojmë me shifra të qarta dhe hapat e ardhshëm. Bëhuni edhe ju pjesë e grupit Vector që sot — vetëm me disa klikime.","c5h":"Info për klientët","c5p":"Keni dyqan, kafene, restorant, sallon flokësh apo veprimtari tjetër? Nuk jeni të sigurt cilën agjenci të zgjidhni — na e lini neve. Më shumë qarkullim, më shumë popullaritet dhe, vetëm me disa klikime, blerësit janë këtu.","part_h2":"Partnerët e agjencisë","logo_slot":"Hapësirë për logon e partnerit","partner_name":"Emri i partnerit","pb1":"Shënim i shkurtër — çfarë ofron partneri","pb2":"Shënim i shkurtër — shërbimi ose produkti kryesor","pb3":"Shënim i shkurtër — për kë është","contact_h2":"Na kontaktoni","contact_p":"Përshkruani çfarë ju nevojitet dhe do t'ju përgjigjemi sa më shpejt.","lbl_email":"Email:","lbl_phone":"Telefoni:","lbl_location":"Vendndodhja: Zagreb, Kroaci","ph_name":"Emri juaj","ph_email":"Email","ph_msg":"Si mund t'ju ndihmojmë?","btn_send":"Dërgoni kërkesën","form_note":"Butoni hap programin tuaj të emailit me mesazhin e përgatitur.","footer_rights":"Të gjitha të drejtat e rezervuara."},
+        "en-GB": {"_lang":"en-GB","_title":"Vector Group Marketing","nav_aria":"Main navigation","nav_services":"Services","nav_partners":"Agency partners","nav_contact":"Contact","hero_h1":"Marketing that brings you more clients.","hero_lead":"Vector Group is a group of marketing agencies. We lift your business to number one.","cta_quote":"Request free advice","stat2b":"Weekly","stat2s":"report with the numbers","serv_h2":"What we do for you","serv_p":"Social media is our focus. We build everything else around it so you get as many clients and customers as possible.","c1h":"Social media","c1p":"We run Instagram, Facebook, TikTok and LinkedIn creatively and strategically. With AI channels we build your visibility, popularity and an audience that becomes your clientele.","c2h":"Web Popular","c2p":"Want to be number one but struggle to reach clients? Leave your website and social profiles to us — no worries, with a look that attracts and sells.","c3h":"Google Ads AI","c3p":"Professional campaigns for agencies inside the Vector group and beyond it. AI channel optimisation directs the budget where it brings the most clients.","c4h":"Analytics","c4p":"Every week we report to you with clear numbers and the next steps. Become part of the Vector group today — in just a few clicks.","c5h":"Info for clients","c5p":"Do you run a shop, café, restaurant, hair salon or another business? Not sure which agency to choose — leave it to us. More traffic, more popularity and, in just a few clicks, the customers are here.","part_h2":"Agency partners","logo_slot":"Space for partner logo","partner_name":"Partner name","pb1":"Short note — what the partner offers","pb2":"Short note — main service or product","pb3":"Short note — who it is for","contact_h2":"Get in touch","contact_p":"Describe what you need and we will reply as soon as possible.","lbl_email":"Email:","lbl_phone":"Phone:","lbl_location":"Location: Zagreb, Croatia","ph_name":"Your name","ph_email":"Email","ph_msg":"How can we help you?","btn_send":"Send enquiry","form_note":"The button opens your email program with a prepared message.","footer_rights":"All rights reserved."},
+        "de": {"_lang":"de","_title":"Vector Group Marketing","nav_aria":"Hauptnavigation","nav_services":"Leistungen","nav_partners":"Agenturpartner","nav_contact":"Kontakt","hero_h1":"Marketing, das Ihnen mehr Kunden bringt.","hero_lead":"Vector Group ist eine Gruppe von Marketingagenturen. Wir bringen Ihr Gewerbe auf Platz eins.","cta_quote":"Kostenlose Beratung anfordern","stat2b":"Wöchentlich","stat2s":"Bericht mit Zahlen","serv_h2":"Was wir für Sie tun","serv_p":"Social Media ist unser Schwerpunkt. Alles andere bauen wir darum herum, damit Sie möglichst viele Kunden und Käufer gewinnen.","c1h":"Social Media","c1p":"Instagram, Facebook, TikTok und LinkedIn betreuen wir kreativ und strategisch. Mit KI-Kanälen bauen wir Ihre Sichtbarkeit, Bekanntheit und ein Publikum auf, das zu Ihrer Kundschaft wird.","c2h":"Web Popular","c2p":"Sie möchten die Nummer eins sein, erreichen aber schwer Kunden? Überlassen Sie Website und Social-Media-Profile uns — ganz ohne Sorgen, mit einem Auftritt, der anzieht und verkauft.","c3h":"Google Ads AI","c3p":"Professionelle Kampagnen für Agenturen innerhalb der Vector-Gruppe und darüber hinaus. Die KI-Optimierung der Kanäle lenkt das Budget dorthin, wo es die meisten Kunden bringt.","c4h":"Analytik","c4p":"Jede Woche berichten wir Ihnen mit klaren Zahlen und den nächsten Schritten. Werden Sie noch heute Teil der Vector-Gruppe — mit nur wenigen Klicks.","c5h":"Info für Kunden","c5p":"Haben Sie ein Geschäft, ein Café, ein Restaurant, einen Friseursalon oder ein anderes Gewerbe? Sie sind unsicher, welche Agentur Sie wählen sollen — überlassen Sie das uns. Mehr Verkehr, mehr Bekanntheit und mit nur wenigen Klicks sind die Kunden da.","part_h2":"Agenturpartner","logo_slot":"Platz für Partnerlogo","partner_name":"Name des Partners","pb1":"Kurze Notiz — was der Partner anbietet","pb2":"Kurze Notiz — Hauptleistung oder Produkt","pb3":"Kurze Notiz — für wen es gedacht ist","contact_h2":"Schreiben Sie uns","contact_p":"Beschreiben Sie, was Sie brauchen, und wir antworten so schnell wie möglich.","lbl_email":"E-Mail:","lbl_phone":"Telefon:","lbl_location":"Standort: Zagreb, Kroatien","ph_name":"Ihr Name","ph_email":"E-Mail","ph_msg":"Wie können wir Ihnen helfen?","btn_send":"Anfrage senden","form_note":"Die Schaltfläche öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht.","footer_rights":"Alle Rechte vorbehalten."},
+        "en-US": {"_lang":"en-US","_title":"Vector Group Marketing","nav_aria":"Main navigation","nav_services":"Services","nav_partners":"Agency partners","nav_contact":"Contact","hero_h1":"Marketing that brings you more customers.","hero_lead":"Vector Group is a group of marketing agencies. We lift your business to number one.","cta_quote":"Get free advice","stat2b":"Weekly","stat2s":"report with the numbers","serv_h2":"What we do for you","serv_p":"Social media is our focus. We build everything else around it so you get as many clients and customers as possible.","c1h":"Social media","c1p":"We run Instagram, Facebook, TikTok and LinkedIn creatively and strategically. With AI channels we build your visibility, popularity and an audience that becomes your clientele.","c2h":"Web Popular","c2p":"Want to be number one but struggle to reach customers? Leave your website and social profiles to us — no worries, with a look that attracts and sells.","c3h":"Google Ads AI","c3p":"Professional campaigns for agencies inside the Vector group and beyond it. AI channel optimization directs the budget where it brings the most customers.","c4h":"Analytics","c4p":"Every week we report to you with clear numbers and the next steps. Become part of the Vector group today — in just a few clicks.","c5h":"Info for clients","c5p":"Do you run a store, café, restaurant, hair salon or another business? Not sure which agency to choose — leave it to us. More traffic, more popularity and, in just a few clicks, the customers are here.","part_h2":"Agency partners","logo_slot":"Space for partner logo","partner_name":"Partner name","pb1":"Short note — what the partner offers","pb2":"Short note — main service or product","pb3":"Short note — who it is for","contact_h2":"Get in touch","contact_p":"Describe what you need and we will reply as soon as possible.","lbl_email":"Email:","lbl_phone":"Phone:","lbl_location":"Location: Zagreb, Croatia","ph_name":"Your name","ph_email":"Email","ph_msg":"How can we help you?","btn_send":"Send inquiry","form_note":"The button opens your email program with a prepared message.","footer_rights":"All rights reserved."}
+      };
+      function setLang(code) {
+        var dict = I18N[code] || I18N.hr;
+        document.documentElement.lang = dict._lang;
+        document.title = dict._title;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var v = dict[el.getAttribute('data-i18n')];
+          if (v) el.textContent = v;
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+          var v = dict[el.getAttribute('data-i18n-ph')];
+          if (v) el.setAttribute('placeholder', v);
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+          var v = dict[el.getAttribute('data-i18n-aria')];
+          if (v) el.setAttribute('aria-label', v);
+        });
+        document.querySelectorAll('.lang-list button').forEach(function (btn) {
+          var on = btn.getAttribute('data-lang') === code;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          if (on) {
+            document.getElementById('lang-current-flag').textContent = btn.getAttribute('data-flag');
+            document.getElementById('lang-current-name').textContent = btn.getAttribute('data-name');
+          }
+        });
+      }
+      var langMenu = document.getElementById('lang-menu');
+      var langToggle = document.getElementById('lang-toggle');
+      function closeLangMenu() {
+        langMenu.classList.remove('open');
+        langToggle.setAttribute('aria-expanded', 'false');
+      }
+      langToggle.addEventListener('click', function () {
+        var open = langMenu.classList.toggle('open');
+        langToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.querySelectorAll('.lang-list button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'));
+          closeLangMenu();
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!langMenu.contains(e.target)) closeLangMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLangMenu();
+      });
+      document.getElementById('godina').textContent = new Date().getFullYear();
+      document.getElementById('upit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ime = document.getElementById('ime').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var poruka = document.getElementById('poruka').value.trim();
+        var subject = 'Upit s web stranice — ' + ime;
+        var body = 'Ime: ' + ime + '\nE-mail: ' + email + '\n\n' + poruka;
+        window.location.href = 'mailto:vectorgroup.infomark@gmail.com'
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+      });
+    </script>
+  </body>
+</html>
