@@ -188,6 +188,8 @@
 
       /* ---------- Partners ---------- */
       .partners { background: var(--ink-2); color: #fff; }
+      .partners-top { background: transparent; padding: 36px 0 6px; }
+      .partners-top .grid { margin-top: 24px; }
       .partners .section-head p { color: var(--muted-light); }
       .partners .grid {
         grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
@@ -336,6 +338,33 @@
           <svg class="hero-logo" viewBox="35 13 264 242" role="img" aria-label="Vector Group Marketing logo"><use href="#vector-logo-mark" x="35" y="13" width="264" height="242"></use></svg>
           <h1 data-i18n="hero_h1">Marketing koji vam dovodi više klijenata.</h1>
           <p class="lead" data-i18n="hero_lead">Vector Group je grupacija marketing agencija. Podižemo vaš obrt na mjesto broj jedan.</p>
+      <!-- Partneri agencije: zasad samo jedan oblik; ostali partneri dodaju se kad krene suradnja -->
+      <section class="partners partners-top" id="partneri">
+          <div class="section-head">
+            <h2 data-i18n="part_h2">Partneri agencije</h2>
+          </div>
+          <div class="grid">
+            <!-- PARTNER: jedini oblik zasad; zamijenite logo-slot slikom loga, upišite naziv i natuknice -->
+            <article class="partner-card">
+              <div class="logo-slot">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5ec8f5" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="logo_slot">Mjesto za logo partnera</span>
+              </div>
+              <h3 data-i18n="partner_name">Naziv partnera</h3>
+              <ul>
+                <li data-i18n="pb1">Kratka natuknica — što partner nudi</li>
+                <li data-i18n="pb2">Kratka natuknica — glavna usluga ili proizvod</li>
+                <li data-i18n="pb3">Kratka natuknica — za koga je namijenjeno</li>
+              </ul>
+            </article>
+            <!-- LINK PARTNERA: kad dobijete adresu, zalijepite je dolje umjesto znaka # -->
+            <aside class="partner-link-card">
+              <h3 data-i18n="plink_h">Link partnera</h3>
+              <p data-i18n="plink_p">Ovdje će ići link na stranicu partnera.</p>
+              <a class="partner-link-btn" id="partner-link" href="#" target="_blank" rel="noopener"><span data-i18n="plink_btn">Otvori link partnera</span>&nbsp;↗</a>
+            </aside>
+          </div>
+      </section>
           <div class="cta-row">
             <a class="btn btn-primary" href="#kontakt" data-i18n="cta_quote">Zatraži besplatni savjet</a>
           </div>
@@ -397,35 +426,6 @@
         </div>
       </section>
 
-      <!-- Partneri agencije: zasad samo jedan oblik; ostali partneri dodaju se kad krene suradnja -->
-      <section class="partners" id="partneri">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 data-i18n="part_h2">Partneri agencije</h2>
-          </div>
-          <div class="grid">
-            <!-- PARTNER: jedini oblik zasad; zamijenite logo-slot slikom loga, upišite naziv i natuknice -->
-            <article class="partner-card">
-              <div class="logo-slot">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5ec8f5" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span data-i18n="logo_slot">Mjesto za logo partnera</span>
-              </div>
-              <h3 data-i18n="partner_name">Naziv partnera</h3>
-              <ul>
-                <li data-i18n="pb1">Kratka natuknica — što partner nudi</li>
-                <li data-i18n="pb2">Kratka natuknica — glavna usluga ili proizvod</li>
-                <li data-i18n="pb3">Kratka natuknica — za koga je namijenjeno</li>
-              </ul>
-            </article>
-            <!-- LINK PARTNERA: kad dobijete adresu, zalijepite je dolje umjesto znaka # -->
-            <aside class="partner-link-card">
-              <h3 data-i18n="plink_h">Link partnera</h3>
-              <p data-i18n="plink_p">Ovdje će ići link na stranicu partnera.</p>
-              <a class="partner-link-btn" id="partner-link" href="#" target="_blank" rel="noopener"><span data-i18n="plink_btn">Otvori link partnera</span>&nbsp;↗</a>
-            </aside>
-          </div>
-        </div>
-      </section>
 
       <!-- Kontakt -->
       <section class="contact" id="kontakt">
